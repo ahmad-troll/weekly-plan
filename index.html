@@ -85,24 +85,93 @@
         .stargazer .privacy { margin-top: 5px; }
       }
       
-      /* On phones the entire bouquet stays between the header and the invitation. */
+      /* Keep the mobile photo off the text, and show the full colours of the original. */
       @media (max-width: 870px) and (orientation: portrait), (max-width: 479px) {
-        .stargazer .composition { row-gap: clamp(8px, 1.4dvh, 18px); padding-top: 6px; }
+        .stargazer { background: black; }
+        .stargazer .composition {
+          padding-block: 4px max(15px, env(safe-area-inset-bottom));
+          row-gap: clamp(7px, 1.3dvh, 16px);
+        }
         .stargazer .lily-stage {
           width: 100vw;
           justify-self: center;
-          --edges: linear-gradient(transparent, black 12%, black 84%, transparent);
-          -webkit-mask-image: var(--edges);
-          mask-image: var(--edges);
         }
         .stargazer .lily-stage > :is(.lily-surface, .lily-blossoms) {
-          width: min(119vw, 62dvh);
-          width: min(119vw, max(83vw, 117cqh), 145cqh, 860px);
-          top: 51%;
+          width: min(115vw, 58dvh);
+          width: min(115vw, 85cqh, 860px);
+          top: 53%;
           left: 50%;
           right: auto;
           transform: translate(-50%, -50%);
         }
+        .stargazer .invitation h1 {
+          font-size: clamp(24px, 9.2cqw, 43px);
+          line-height: 1;
+          margin-bottom: clamp(12px, 1.85dvh, 20px);
+        }
+        .stargazer .privacy { margin-top: 9px; line-height: 1.32; }
+        .stargazer .note {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          column-gap: 8px;
+          padding: 3px 7px 7px 16px;
+          border-radius: 22px;
+        }
+        .stargazer .note-footer { display: contents; }
+        .stargazer .note .signature { grid-area: 1 / 1; height: 44px; min-width: 0; }
+        .stargazer .note #counter { grid-area: 1 / 2; justify-self: center; padding-inline: 5px; }
+        .stargazer .note textarea {
+          grid-area: 2 / 1;
+          height: 68px;
+          min-width: 0;
+          padding: 10px 0;
+          font-size: 16px;
+          line-height: 24px;
+        }
+        .stargazer .note .send {
+          grid-area: 2 / 2;
+          width: 44px;
+          height: 44px;
+          align-self: end;
+          justify-self: end;
+          padding: 0;
+          gap: 0;
+        }
+        .stargazer .send svg { width: 19px; height: 19px; }
+        .stargazer .send span {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        .stargazer .send-error { grid-column: 1 / -1; margin: 4px 8px 4px 0; }
+        /* A single line until the visitor starts writing. Keep drafts and errors expanded. */
+        .stargazer .note:not(:focus-within):not(:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown), .send-error)) {
+          border-radius: 30px;
+          padding: 6px 6px 6px 17px;
+          grid-template-rows: 0 auto;
+        }
+        .stargazer .note:not(:focus-within):not(:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown), .send-error)) :is(.signature, #counter) { display: none; }
+        .stargazer .note:not(:focus-within):not(:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown), .send-error)) textarea {
+          height: 44px;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      }
+      @media (max-width: 360px), (max-width: 479px) and (max-height: 600px) {
+        .stargazer .note textarea::placeholder { font-size: 14px; }
+        .stargazer .privacy { font-size: 11.5px; }
+        .stargazer .composition { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+      }
+      @media (max-width: 479px) and (max-height: 480px) {
+        .stargazer .invitation h1 { font-size: 23px; margin-bottom: 9px; }
+        .stargazer .note textarea { height: 48px; padding-block: 2px; line-height: 22px; }
+        .stargazer .note .signature { height: 40px; }
+        .stargazer .note { padding-block: 0 5px; }
       }
     </style>
   </head>
